@@ -82,6 +82,7 @@ pre{overflow-x:auto;background:var(--tint);border:1px solid var(--line);border-r
 ul.clean{list-style:none;margin:0;padding:0}
 ul.clean li{padding:12px 0;border-top:1px solid var(--line)}
 ul.clean li span{display:block;color:var(--mut);font-size:15px}
+ul.clean li span.meta{display:flex;color:inherit}
 .contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
 .mail{font-family:"Source Serif 4",serif;font-size:clamp(22px,3vw,30px);overflow-wrap:anywhere}
 footer{background:#0b0909;color:#a89e9a;font-size:15px}
@@ -160,17 +161,12 @@ footer a{color:#d8cfcc}
 </div>
 <div>
 <h3 style="margin:8px 0 12px">Notas de clase (2026)</h3>
-<p style="color:var(--mut)">Tres volúmenes publicados por la Universidad Distrital, de acceso abierto en Zenodo y en el repositorio institucional.</p>
+<p style="color:var(--mut)">Material docente y recurso educativo abierto, en el Repositorio Institucional de la Universidad Distrital (RIUD) y en Zenodo, con licencia CC BY-NC-SA 4.0.</p>
 <ul class="clean">
-<li>Volumen I<span>Fundamentos de cálculo diferencial</span></li>
-<li>Volumen II<span>Fundamentos de cálculo integral</span></li>
-<li>Volumen III<span>Fundamentos de ecuaciones diferenciales</span></li>
+<li>Volumen I: Fundamentos de cálculo diferencial<span>Enfoque: Gestión Deportiva</span><span class="meta"><a href="https://hdl.handle.net/11349/104121">RIUD</a><a href="https://doi.org/10.5281/zenodo.22115191">DOI 10.5281/zenodo.22115191</a><a href="https://www.researchgate.net/publication/413651678_notas_de_calculo_diferencial_volumen_1">ResearchGate</a></span></li>
+<li>Volumen II: Fundamentos de cálculo integral<span>Enfoque: Gestión Deportiva e Ingenierías</span><span class="meta"><a href="https://hdl.handle.net/11349/104125">RIUD</a><a href="https://doi.org/10.5281/zenodo.22115401">DOI 10.5281/zenodo.22115401</a><a href="https://www.researchgate.net/publication/413652315_notas_de_calculo_integral_volumen_2">ResearchGate</a></span></li>
+<li>Volumen III: Fundamentos de ecuaciones diferenciales ordinarias<span>Enfoque: Ingenierías del Medio Ambiente</span><span class="meta"><a href="https://hdl.handle.net/11349/104126">RIUD</a><a href="https://doi.org/10.5281/zenodo.22115469">DOI 10.5281/zenodo.22115469</a><a href="https://www.researchgate.net/publication/413652221_notas_de_ecuaciones_diferenciales_volumen_3">ResearchGate</a></span></li>
 </ul>
-<p class="meta" style="margin-top:14px">
-<a href="https://doi.org/10.5281/zenodo.22115191">10.5281/zenodo.22115191</a>
-<a href="https://doi.org/10.5281/zenodo.22115401">10.5281/zenodo.22115401</a>
-<a href="https://doi.org/10.5281/zenodo.22115469">10.5281/zenodo.22115469</a>
-</p>
 </div>
 </div>
 </section>
@@ -240,9 +236,9 @@ const P=[
 {y:2026,t:'Entropía económica y respuesta térmica del sector deportivo en Bogotá',a:['W. A. Rojas Castillo','A. Zamora Velandia','L. F. Quijano Wilchez','Y. Beltrán Peña'],v:'Boletín Semillas Ambientales',type:'art',line:'econ'},
 {y:2026,t:'Importancia de la formación matemática y estadística en el plan de estudios de Administración Deportiva',a:['W. A. Rojas Castillo'],v:'Boletín Semillas Ambientales',vol:'20',pp:'25–33',type:'art',line:'edu'},
 {y:2026,t:'Microscopic Origin of Bekenstein-Hawking Entropy in (2+1) Gravity: A Thermo Field Dynamics Approach',a:['W. A. Rojas C.','J. R. Arenas S.'],v:'arXiv',type:'pre',line:'bh',arxiv:'2602.22360'},
-{y:2026,t:'Notas de clase. Volumen I: fundamentos de cálculo diferencial',a:['W. A. Rojas Castillo'],v:'Universidad Distrital Francisco José de Caldas',type:'lib',line:'edu'},
-{y:2026,t:'Notas de clase. Volumen II: fundamentos de cálculo integral',a:['W. A. Rojas Castillo'],v:'Universidad Distrital Francisco José de Caldas',type:'lib',line:'edu'},
-{y:2026,t:'Notas de clase. Volumen III: fundamentos de ecuaciones diferenciales',a:['W. A. Rojas Castillo'],v:'Universidad Distrital Francisco José de Caldas',type:'lib',line:'edu'},
+{y:2026,t:'Notas de clase. Volumen I: Fundamentos de cálculo diferencial',a:['W. A. Rojas Castillo'],v:'Universidad Distrital Francisco José de Caldas',type:'lib',line:'edu',doi:'10.5281/zenodo.22115191',url:'https://hdl.handle.net/11349/104121',rg:'413651678_notas_de_calculo_diferencial_volumen_1'},
+{y:2026,t:'Notas de clase. Volumen II: Fundamentos de cálculo integral',a:['W. A. Rojas Castillo'],v:'Universidad Distrital Francisco José de Caldas',type:'lib',line:'edu',doi:'10.5281/zenodo.22115401',url:'https://hdl.handle.net/11349/104125',rg:'413652315_notas_de_calculo_integral_volumen_2'},
+{y:2026,t:'Notas de clase. Volumen III: Fundamentos de ecuaciones diferenciales ordinarias',a:['W. A. Rojas Castillo'],v:'Universidad Distrital Francisco José de Caldas',type:'lib',line:'edu',doi:'10.5281/zenodo.22115469',url:'https://hdl.handle.net/11349/104126',rg:'413652221_notas_de_ecuaciones_diferenciales_volumen_3'},
 {y:2025,t:'Thermostatistical Evaluation of Economic Activity',a:['W. A. Rojas','A. Zamora'],v:'Momento',num:'71',pp:'38–64',type:'art',line:'econ',doi:'10.15446/mo.n71.121535',arxiv:'2410.19864'},
 {y:2024,t:'Thermo field dynamics on BTZ spacetime',a:['W. A. Rojas C.','J. R. Arenas S.'],v:'Physica Scripta',vol:'99',num:'6',pp:'065304',type:'art',line:'bh',doi:'10.1088/1402-4896/ad4219'},
 {y:2021,t:'Entanglement entropy for a Dirac field in a black shell',a:['W. A. Rojas C.','J. R. Arenas S.'],v:'Physical Review D',vol:'104',num:'10',type:'art',line:'bh'},
@@ -283,7 +279,7 @@ const list=document.getElementById('list');
 const draw=()=>{const q=state.q.toLowerCase();const r=P.filter(p=>(state.type==='all'||p.type===state.type)&&(!state.line||p.line===state.line)&&(!q||(p.t+' '+p.v+' '+p.a.join(' ')).toLowerCase().includes(q)));
 if(!r.length){list.innerHTML='<p class="empty">Ninguna publicación coincide con la búsqueda.</p>';return}
 const ys=[...new Set(r.map(p=>p.y))];
-list.innerHTML=ys.map(y=>'<div class="yr"><h3>'+y+'</h3><ol>'+r.filter(p=>p.y===y).map(p=>{const i=P.indexOf(p);const links=[];if(p.doi)links.push('<a href="https://doi.org/'+esc(p.doi)+'">DOI</a>');if(p.arxiv)links.push('<a href="https://arxiv.org/abs/'+esc(p.arxiv)+'">arXiv:'+esc(p.arxiv)+'</a>');if(p.url)links.push('<a href="'+esc(p.url)+'">Repositorio</a>');
+list.innerHTML=ys.map(y=>'<div class="yr"><h3>'+y+'</h3><ol>'+r.filter(p=>p.y===y).map(p=>{const i=P.indexOf(p);const links=[];if(p.doi)links.push('<a href="https://doi.org/'+esc(p.doi)+'">DOI</a>');if(p.arxiv)links.push('<a href="https://arxiv.org/abs/'+esc(p.arxiv)+'">arXiv:'+esc(p.arxiv)+'</a>');if(p.url)links.push('<a href="'+esc(p.url)+'">Repositorio</a>');if(p.rg)links.push('<a href="https://www.researchgate.net/publication/'+esc(p.rg)+'">ResearchGate</a>');
 return '<li class="pub"><div class="t">'+esc(p.t)+'</div><div class="a">'+p.a.map(x=>/Rojas/.test(x)?'<b>'+esc(x)+'</b>':esc(x)).join(', ')+'</div><div class="v">'+venue(p)+'</div><div class="meta"><span class="tag">'+TYPES[p.type].replace(/s$/,'').replace('Libros y nota','Libro')+'</span>'+(p.check?'<span class="tag chk">datos por completar</span>':'')+links.join('')+'<button type="button" data-bib="'+i+'" aria-expanded="false">BibTeX</button></div></li>'}).join('')+'</ol></div>').join('')};
 drawFilters();draw();
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
