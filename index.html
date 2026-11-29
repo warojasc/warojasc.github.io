@@ -83,6 +83,12 @@ ul.clean{list-style:none;margin:0;padding:0}
 ul.clean li{padding:12px 0;border-top:1px solid var(--line)}
 ul.clean li span{display:block;color:var(--mut);font-size:15px}
 ul.clean li span.meta{display:flex;color:inherit}
+table.ex{width:100%;border-collapse:collapse;font-size:15px}
+table.ex th{text-align:left;font-weight:600;color:var(--mut);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+table.ex td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+table.ex td:first-child{font-family:"Source Serif 4",serif;color:var(--red);white-space:nowrap}
+table.ex small{color:var(--mut)}
+.scroll{overflow-x:auto}
 .contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
 .mail{font-family:"Source Serif 4",serif;font-size:clamp(22px,3vw,30px);overflow-wrap:anywhere}
 footer{background:#0b0909;color:#a89e9a;font-size:15px}
@@ -102,6 +108,7 @@ footer a{color:#d8cfcc}
 <a href="#investigacion">Investigación</a>
 <a href="#publicaciones">Publicaciones</a>
 <a href="#docencia">Docencia</a>
+<a href="#parciales">Parciales</a>
 <a href="#actividad">Proyectos</a>
 <a href="#contacto">Contacto</a>
 </div>
@@ -171,7 +178,16 @@ footer a{color:#d8cfcc}
 </div>
 </section>
 
-<section class="band tint" id="actividad">
+<section class="band tint" id="parciales">
+<div class="wrap">
+<h2>Parciales resueltos</h2>
+<p class="lead">Enunciados y soluciones de los parciales, supletorios y habilitaciones aplicados en la Universidad Distrital, organizados por asignatura y semestre. Varias soluciones son manuscritas y están digitalizadas.</p>
+<div class="tools" role="group" aria-label="Asignatura" id="pctabs"></div>
+<div class="scroll"><table class="ex stack" id="pctab"><thead><tr><th>Semestre</th><th>Evaluación</th><th>Enunciado</th><th>Solución</th></tr></thead><tbody></tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="actividad">
 <div class="wrap two">
 <div>
 <h2>Proyectos</h2>
@@ -290,6 +306,13 @@ else if(b.dataset.bib){const li=b.closest('li');let pre=li.querySelector('pre');
 const box=document.createElement('div');pre=document.createElement('pre');pre.textContent=bib(P[+b.dataset.bib]);const c=document.createElement('button');c.type='button';c.textContent='Copiar';c.style.marginTop='8px';c.dataset.copy='1';box.append(pre,c);li.append(box);b.setAttribute('aria-expanded','true')}
 else if(b.dataset.copy){const t=b.previousElementSibling.textContent;navigator.clipboard.writeText(t).then(()=>{b.textContent='Copiado'},()=>{b.textContent='Seleccione y copie'})}});
 document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value;draw()});
+const X=[["D","Primer parcial",["2020-3"],"parciales/calculo-diferencial/2020-3_primer-parcial",76,2133],["D","Segundo parcial (grupo 110)",["2020-1"],"parciales/calculo-diferencial/2020-1_segundo-parcial-grupo-110",82,122],["D","Segundo parcial (grupo 111)",["2020-1"],"parciales/calculo-diferencial/2020-1_segundo-parcial-grupo-111",81,119],["D","Segundo parcial (grupo 112)",["2020-1"],"parciales/calculo-diferencial/2020-1_segundo-parcial-grupo-112",82,126],["D","Primer parcial",["2021-1"],"parciales/calculo-diferencial/2021-1_primer-parcial",94,1914],["D","Segundo parcial",["2021-1"],"parciales/calculo-diferencial/2021-1_segundo-parcial",87,527],["D","Primer parcial",["2021-3"],"parciales/calculo-diferencial/2021-3_primer-parcial",94,1306],["D","Primer parcial (grupo 110)",["2022-1"],"parciales/calculo-diferencial/2022-1_primer-parcial-grupo-110",95,1306],["D","Primer parcial (grupos 111-112)",["2022-1","2022-3"],"parciales/calculo-diferencial/2022-1_primer-parcial-grupos-111-112",89,1286],["D","Segundo parcial (grupo 110)",["2022-1","2022-3"],"parciales/calculo-diferencial/2022-1_segundo-parcial-grupo-110",95,422],["D","Segundo parcial (grupos 111-112)",["2022-1","2022-3"],"parciales/calculo-diferencial/2022-1_segundo-parcial-grupos-111-112",95,540],["D","Primer parcial",["2023-1"],"parciales/calculo-diferencial/2023-1_primer-parcial",98,4110],["D","Segundo parcial",["2023-1","2024-1 supletorio"],"parciales/calculo-diferencial/2023-1_segundo-parcial",79,1556],["D","Primer parcial",["2023-3"],"parciales/calculo-diferencial/2023-3_primer-parcial",79,2011],["D","Segundo parcial",["2023-3"],"parciales/calculo-diferencial/2023-3_segundo-parcial",79,1556],["D","Primer parcial",["2024-1"],"parciales/calculo-diferencial/2024-1_primer-parcial",91,2333],["D","Segundo parcial",["2024-1"],"parciales/calculo-diferencial/2024-1_segundo-parcial",87,3430],["D","Primer parcial (intersemestral)",["2024-2"],"parciales/calculo-diferencial/2024-2_primer-parcial-intersemestral",91,2060],["D","Segundo parcial",["2024-3"],"parciales/calculo-diferencial/2024-3_segundo-parcial",87,3556],["D","Primer parcial",["2025-1"],"parciales/calculo-diferencial/2025-1_primer-parcial",93,2223],["D","Primer parcial",["2025-3","2026-1"],"parciales/calculo-diferencial/2025-3_primer-parcial",101,3271],["D","Segundo parcial",["2025-3"],"parciales/calculo-diferencial/2025-3_segundo-parcial",91,10549],["D","Segundo parcial",["2026-1"],"parciales/calculo-diferencial/2026-1_segundo-parcial",187,213],["D","Primer parcial",["2026-3"],"parciales/calculo-diferencial/2026-3_primer-parcial",209,212],["D","Segundo parcial",["2026-3"],"parciales/calculo-diferencial/2026-3_segundo-parcial",221,210],["D","Habilitación",["2021-1","2022-1","2023-3","2024-3"],"parciales/calculo-diferencial/2021-1_habilitacion",55,79],["I","Primer parcial",["2020-3"],"parciales/calculo-integral/2020-3_primer-parcial",86,3022],["I","Segundo parcial",["2020-1","2020-3","2021-1"],"parciales/calculo-integral/2020-1_segundo-parcial",71,1090],["I","Primer parcial",["2021-1"],"parciales/calculo-integral/2021-1_primer-parcial",86,2241],["I","Primer parcial",["2021-3","2022-1"],"parciales/calculo-integral/2021-3_primer-parcial",91,2351],["I","Segundo parcial",["2021-3","2022-1","2022-3"],"parciales/calculo-integral/2021-3_segundo-parcial",90,3595],["I","Primer parcial",["2022-3"],"parciales/calculo-integral/2022-3_primer-parcial",96,2734],["I","Primer parcial",["2023-1","2023-3","2024-1","2025-1"],"parciales/calculo-integral/2023-1_primer-parcial",95,3376],["I","Segundo parcial",["2023-3"],"parciales/calculo-integral/2023-3_segundo-parcial",97,2030],["I","Segundo parcial",["2024-1","2024-3"],"parciales/calculo-integral/2024-1_segundo-parcial",91,1179],["I","Segundo parcial",["2025-1"],"parciales/calculo-integral/2025-1_segundo-parcial",90,2326],["I","Primer parcial",["2025-3"],"parciales/calculo-integral/2025-3_primer-parcial",96,2499],["I","Segundo parcial",["2025-3"],"parciales/calculo-integral/2025-3_segundo-parcial",88,424],["I","Primer parcial",["2026-1"],"parciales/calculo-integral/2026-1_primer-parcial",100,1549],["I","Segundo parcial",["2026-1"],"parciales/calculo-integral/2026-1_segundo-parcial",202,220],["I","Primer parcial",["2026-3"],"parciales/calculo-integral/2026-3_primer-parcial",199,219],["I","Segundo parcial",["2026-3"],"parciales/calculo-integral/2026-3_segundo-parcial",250,235],["I","Supletorio del segundo parcial",["2026-3"],"parciales/calculo-integral/2026-3_supletorio-del-segundo-parcial",223,239],["E","Primer parcial",["2023-2"],"parciales/ecuaciones-diferenciales/2023-2_primer-parcial",93,1446],["E","Primer parcial",["2025-2"],"parciales/ecuaciones-diferenciales/2025-2_primer-parcial",84,8039],["E","Primer parcial",["2026-2"],"parciales/ecuaciones-diferenciales/2026-2_primer-parcial",159,268]];
+const CN={D:'Cálculo diferencial',I:'Cálculo integral',E:'Ecuaciones diferenciales'};
+let pc='D';const kb=k=>k>=1024?(k/1024).toFixed(1).replace('.',',')+' MB':k+' KB';
+const pcDraw=()=>{document.getElementById('pctabs').innerHTML=Object.entries(CN).map(([k,n])=>'<button type="button" data-pc="'+k+'" aria-pressed="'+(pc===k)+'">'+n+' ('+X.filter(x=>x[0]===k).length+')</button>').join('');
+document.querySelector('#pctab tbody').innerHTML=X.filter(x=>x[0]===pc).sort((a,b)=>b[2][0].localeCompare(a[2][0])).map(x=>'<tr><td>'+x[2].map(esc).join('<br>')+'</td><td>'+esc(x[1])+'</td><td><a href="'+esc(x[3])+'_enunciado.pdf">PDF</a> <small>'+kb(x[4])+'</small></td><td><a href="'+esc(x[3])+'_solucion.pdf">PDF</a> <small>'+kb(x[5])+'</small></td></tr>').join('')};
+pcDraw();
+document.getElementById('pctabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pc=b.dataset.pc;pcDraw()}});
 
 const svg=document.getElementById('bh');const box=document.getElementById('heroFig');
 const drawBH=()=>{const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;const narrow=W<720;
