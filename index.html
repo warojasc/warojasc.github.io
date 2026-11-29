@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W. A. Rojas C.</title>
+<meta name="description" content="Wilson Alexander Rojas Castillo, PhD. Física de agujeros negros, termodinámica de campos cuánticos en espacios curvos y econofísica. Universidad Distrital Francisco José de Caldas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  sobrio y académico, como una revista de física
+   IDEA   la página de un artículo: márgenes amplios, referencias exactas, el agujero negro como figura 1
+   PICTURE un cascarón negro en colapso con su atmósfera térmica de excitaciones del vacío, a sangre en la portada
+   COLOUR blanco, tinta casi negra, rojo de tinta (#c4161c) como único acento; portada en negro
+   TYPE   Source Serif 4 para títulos, Source Sans 3 para texto
+   LAYOUT portada negra con la figura a sangre y el nombre en la zona quieta; debajo bandas blancas a todo el ancho */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0c0c);--ink:light-dark(#151212,#f1ecea);--mut:light-dark(#5b5451,#aaa19d);--line:light-dark(#e7e1de,#2b2625);--tint:light-dark(#faf6f4,#161212);--red:light-dark(#c4161c,#ff5d54)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red);text-underline-offset:3px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:700;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:12px}
+h3{font-size:21px;letter-spacing:-.01em}
+p{margin:0 0 12px}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:62ch;margin-bottom:28px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,#0b0909 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #2a2423}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:12px max(5vw,16px)}
+nav .home{font-family:"Source Serif 4",serif;font-weight:700;color:#fff;text-decoration:none;font-size:18px;margin-right:auto}
+nav .links{display:flex;flex-wrap:wrap;gap:2px 16px}
+nav .links a{color:#d8cfcc;text-decoration:none;font-size:15px;padding:6px 0}
+nav .links a:hover,nav .links a:focus-visible{color:#fff}
+.hero{position:relative;background:#0b0909;color:#f4efed;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:22px;padding:clamp(48px,8vw,120px) max(5vw,16px) clamp(40px,6vw,88px)}
+.hero h1{font-size:clamp(40px,6vw,64px);max-width:11ch}
+.role{font-size:20px;color:#fff;max-width:34ch;margin:0}
+.bio{color:#cfc5c1;max-width:52ch;margin:0}
+.ids{display:flex;flex-wrap:wrap;gap:10px}
+.ids a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #4a3f3d;border-radius:4px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;background:#0b0909}
+.ids a:hover,.ids a:focus-visible{border-color:#ff5d54;color:#ff8a83}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .fig{position:absolute;inset:0;min-height:0}
+.hero .copy{max-width:560px;display:grid;gap:18px}
+.eq{font-family:"Source Serif 4",serif;font-size:19px;color:#ff8a83;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:8px}
+.stats div{padding:18px 4px}
+.stats b{display:block;font-family:"Source Serif 4",serif;font-size:clamp(30px,4vw,40px);line-height:1;color:var(--red)}
+.stats span{color:var(--mut);font-size:15px}
+.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.line{border-top:3px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.line p{color:var(--mut);margin:0;flex:1}
+.line .k{font-family:"Source Serif 4",serif;font-size:15px;color:var(--ink)}
+.line button{align-self:flex-start}
+button,.btn{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--red);color:var(--red)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.tint{background:var(--tint)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools input{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);flex:1 1 220px;max-width:360px}
+.yr{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:0 20px;border-top:1px solid var(--line);padding:18px 0}
+.yr>h3{font-size:28px;color:var(--red)}
+.yr ol{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.pub .t{font-family:"Source Serif 4",serif;font-weight:500;font-size:19px;line-height:1.3}
+.pub .a{color:var(--mut);font-size:15px}
+.pub .a b{color:var(--ink);font-weight:600}
+.pub .v{font-size:15px}
+.pub .v i{font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-size:15px;align-items:center}
+.tag{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:3px;padding:1px 7px}
+.tag.chk{color:var(--red);border-color:var(--red)}
+.meta button{min-height:32px;padding:0 10px;font-size:14px}
+pre{overflow-x:auto;background:var(--tint);border:1px solid var(--line);border-radius:4px;padding:12px;font-size:13px;line-height:1.45;margin:8px 0 0;white-space:pre}
+.empty{color:var(--mut);padding:24px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+ul.clean{list-style:none;margin:0;padding:0}
+ul.clean li{padding:12px 0;border-top:1px solid var(--line)}
+ul.clean li span{display:block;color:var(--mut);font-size:15px}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+.mail{font-family:"Source Serif 4",serif;font-size:clamp(22px,3vw,30px);overflow-wrap:anywhere}
+footer{background:#0b0909;color:#a89e9a;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:#d8cfcc}
+@media(max-width:900px){.lines{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero .fig{position:relative;inset:auto;height:300px;order:2;margin-inline:calc(-1*max(5vw,16px))}.hero .copy{order:1}.hero .ids{order:3}.two,.contact{grid-template-columns:minmax(0,1fr)}.yr{grid-template-columns:minmax(0,1fr)}.yr>h3{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drift{animation:none!important}}
+@keyframes drift{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones">
+<div class="wrap">
+<a class="home" href="#inicio">W. A. Rojas C., PhD</a>
+<div class="links">
+<a href="#investigacion">Investigación</a>
+<a href="#publicaciones">Publicaciones</a>
+<a href="#docencia">Docencia</a>
+<a href="#actividad">Proyectos</a>
+<a href="#contacto">Contacto</a>
+</div>
+</div>
+</nav>
+
+<header class="hero" id="inicio">
+<div class="fig" id="heroFig" aria-hidden="true"><svg id="bh"></svg></div>
+<div class="wrap">
+<div class="copy">
+<h1>Wilson Alexander Rojas Castillo</h1>
+<p class="role">Física de agujeros negros, termodinámica de campos cuánticos en espacios curvos y econofísica</p>
+<p class="bio">Doctor en Ciencias – Física y Magíster en Ciencias – Astronomía por la Universidad Nacional de Colombia. Docente e investigador de la Facultad del Medio Ambiente y Recursos Naturales de la Universidad Distrital Francisco José de Caldas, Bogotá. Investigador Junior reconocido por Minciencias.</p>
+<p class="eq">S<sub>BH</sub> = A / 4ℓ<sub>p</sub><sup>2</sup></p>
+</div>
+<div class="ids">
+<a href="https://orcid.org/0000-0002-3210-7393">ORCID</a>
+<a href="https://scholar.google.com/citations?user=e8f0HJLqm1gC">Google Académico</a>
+<a href="https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do?cod_rh=0000814660">CvLAC</a>
+<a href="https://www.researchgate.net/profile/Wilson-Rojas-3">ResearchGate</a>
+<a href="https://arxiv.org/search/?searchtype=author&amp;query=Rojas+C%2C+W+A">arXiv</a>
+</div>
+</div>
+</header>
+
+<section class="band" id="investigacion">
+<div class="wrap">
+<h2>Tres líneas, un mismo lenguaje: la termodinámica</h2>
+<p class="lead">El hilo común de este trabajo es la descripción termodinámica de sistemas donde la herramienta estándar no basta: horizontes, campos cuánticos sobre fondos curvos y sistemas económicos tratados como sistemas físicos.</p>
+<div class="stats" id="stats"></div>
+<div class="lines" id="lines"></div>
+</div>
+</section>
+
+<section class="band tint" id="publicaciones">
+<div class="wrap">
+<h2>Publicaciones</h2>
+<p class="lead">Artículos, preprints, libros y tesis, del más reciente al más antiguo. Cada entrada tiene su enlace (DOI o arXiv) y su referencia en BibTeX.</p>
+<div class="tools" role="group" aria-label="Filtrar publicaciones">
+<div id="filters" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<input id="q" type="search" placeholder="Buscar título, revista o coautor" aria-label="Buscar en publicaciones">
+</div>
+<div id="list"></div>
+</div>
+</section>
+
+<section class="band" id="docencia">
+<div class="wrap two">
+<div>
+<h2>Docencia</h2>
+<p class="lead">Más de quince años enseñando matemáticas y física en la universidad; antes de la Distrital, en la Universidad Católica de Colombia y en la Fundación Universitaria Los Libertadores.</p>
+<ul class="clean">
+<li>Cálculo diferencial<span>Administración Deportiva</span></li>
+<li>Cálculo integral<span>Administración Deportiva</span></li>
+<li>Ecuaciones diferenciales<span>Administración Deportiva e ingenierías Forestal, Topográfica y Ambiental</span></li>
+</ul>
+</div>
+<div>
+<h3 style="margin:8px 0 12px">Notas de clase (2026)</h3>
+<p style="color:var(--mut)">Tres volúmenes publicados por la Universidad Distrital, de acceso abierto en Zenodo y en el repositorio institucional.</p>
+<ul class="clean">
+<li>Volumen I<span>Fundamentos de cálculo diferencial</span></li>
+<li>Volumen II<span>Fundamentos de cálculo integral</span></li>
+<li>Volumen III<span>Fundamentos de ecuaciones diferenciales</span></li>
+</ul>
+<p class="meta" style="margin-top:14px">
+<a href="https://doi.org/10.5281/zenodo.22115191">10.5281/zenodo.22115191</a>
+<a href="https://doi.org/10.5281/zenodo.22115401">10.5281/zenodo.22115401</a>
+<a href="https://doi.org/10.5281/zenodo.22115469">10.5281/zenodo.22115469</a>
+</p>
+</div>
+</div>
+</section>
+
+<section class="band tint" id="actividad">
+<div class="wrap two">
+<div>
+<h2>Proyectos</h2>
+<ul class="clean">
+<li>Análisis geometrotermodinámico de la Cuenta Satélite del Deporte de Bogotá<span>Proyecto PR2, CIDC – Universidad Distrital (PPNFF-2025-2059), agosto 2025 – agosto 2026. Coinvestigadores: A. Zamora Velandia, L. F. Quijano Wilchez, Y. Beltrán Peña.</span></li>
+</ul>
+<h3 style="margin:28px 0 4px">Evaluación académica</h3>
+<ul class="clean">
+<li>Par evaluador reconocido por Minciencias<span>Evaluación de proyectos, manuscritos para revistas internacionales y libros académicos.</span></li>
+</ul>
+</div>
+<div>
+<h2>Ponencias</h2>
+<ul class="clean">
+<li>Encuentros de Economía Matemática<span>Ediciones I a VII</span></li>
+<li>Universidad Militar Nueva Granada<span>Ponencia, 2026</span></li>
+<li>Universidad Católica de Colombia<span>Póster, 2026</span></li>
+<li>Universidad Distrital Francisco José de Caldas<span>Ponencia, 2025</span></li>
+<li>Escuela de Física Matemática, Universidad de los Andes<span>Termodinámica de un gas de fotones en la vecindad de una superficie de Schwarzschild, 2010</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band" id="contacto">
+<div class="wrap contact">
+<div>
+<h2>Contacto</h2>
+<p class="mail">warojasc@udistrital.edu.co</p>
+<p class="mail">warojasc@unal.edu.co</p>
+<p style="color:var(--mut)">Facultad del Medio Ambiente y Recursos Naturales<br>Universidad Distrital Francisco José de Caldas<br>Bogotá, Colombia</p>
+</div>
+<div>
+<h3 style="margin:8px 0 12px">Perfiles</h3>
+<ul class="clean">
+<li><a href="https://orcid.org/0000-0002-3210-7393">ORCID 0000-0002-3210-7393</a></li>
+<li><a href="https://scholar.google.com/citations?user=e8f0HJLqm1gC">Google Académico</a></li>
+<li><a href="https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do?cod_rh=0000814660">CvLAC – Minciencias</a></li>
+<li><a href="https://www.researchgate.net/profile/Wilson-Rojas-3">ResearchGate</a></li>
+</ul>
+</div>
+</div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+<div class="wrap">
+<span>© 2026 Wilson Alexander Rojas Castillo</span>
+<a href="#inicio">Volver arriba</a>
+</div>
+</footer>
+
+<script>
+{
+const LINES={
+bh:{n:'Agujeros negros y entropía',d:'Origen de la entropía de Bekenstein–Hawking como entropía de entrelazamiento de la atmósfera térmica de cascarones negros; el parámetro de corte en objetos compactos exóticos; el problema de las especies; dinámica de campos térmicos (TFD) en el espacio-tiempo BTZ.'},
+qft:{n:'Campos cuánticos y gravedad',d:'Termodinámica de campos escalares y del gas de fotones en espacios curvos en D+1 dimensiones, el modelo de pared de ladrillo y el efecto de la gravedad sobre la descripción termodinámica de sistemas físicos.'},
+econ:{n:'Econofísica',d:'Termoestadística y geometrotermodinámica aplicadas a la economía: entropía, temperatura y capacidad calorífica económicas de la Cuenta Satélite del Deporte de Bogotá y de la actividad empresarial de la ciudad.'}
+};
+const TYPES={art:'Artículos',pre:'Preprints',lib:'Libros y notas',tes:'Tesis',mem:'Memorias'};
+const P=[
+{y:2026,t:'Economic Entropy and Sectoral Dynamics: A Thermodynamic Approach to Market Analysis',a:['W. A. Rojas C.','A. Zamora V.','L. F. Quijano W.','Y. Beltrán P.'],v:'Entropy',type:'art',line:'econ',arxiv:'2510.06248'},
+{y:2026,t:'Entropía económica y respuesta térmica del sector deportivo en Bogotá',a:['W. A. Rojas Castillo','A. Zamora Velandia','L. F. Quijano Wilchez','Y. Beltrán Peña'],v:'Boletín Semillas Ambientales',type:'art',line:'econ'},
+{y:2026,t:'Importancia de la formación matemática y estadística en el plan de estudios de Administración Deportiva',a:['W. A. Rojas Castillo'],v:'Boletín Semillas Ambientales',vol:'20',pp:'25–33',type:'art',line:'edu'},
+{y:2026,t:'Microscopic Origin of Bekenstein-Hawking Entropy in (2+1) Gravity: A Thermo Field Dynamics Approach',a:['W. A. Rojas C.','J. R. Arenas S.'],v:'arXiv',type:'pre',line:'bh',arxiv:'2602.22360'},
+{y:2026,t:'Notas de clase. Volumen I: fundamentos de cálculo diferencial',a:['W. A. Rojas Castillo'],v:'Universidad Distrital Francisco José de Caldas',type:'lib',line:'edu'},
+{y:2026,t:'Notas de clase. Volumen II: fundamentos de cálculo integral',a:['W. A. Rojas Castillo'],v:'Universidad Distrital Francisco José de Caldas',type:'lib',line:'edu'},
+{y:2026,t:'Notas de clase. Volumen III: fundamentos de ecuaciones diferenciales',a:['W. A. Rojas Castillo'],v:'Universidad Distrital Francisco José de Caldas',type:'lib',line:'edu'},
+{y:2025,t:'Thermostatistical Evaluation of Economic Activity',a:['W. A. Rojas','A. Zamora'],v:'Momento',num:'71',pp:'38–64',type:'art',line:'econ',doi:'10.15446/mo.n71.121535',arxiv:'2410.19864'},
+{y:2024,t:'Thermo field dynamics on BTZ spacetime',a:['W. A. Rojas C.','J. R. Arenas S.'],v:'Physica Scripta',vol:'99',num:'6',pp:'065304',type:'art',line:'bh',doi:'10.1088/1402-4896/ad4219'},
+{y:2021,t:'Entanglement entropy for a Dirac field in a black shell',a:['W. A. Rojas C.','J. R. Arenas S.'],v:'Physical Review D',vol:'104',num:'10',type:'art',line:'bh'},
+{y:2021,t:'Relativistic Origin of the Cutoff Parameter in Exotic Compact Objects',a:['W. A. Rojas C.','J. R. Arenas S.'],v:'Gravitation and Cosmology',vol:'27',num:'2',type:'art',line:'bh',check:1},
+{y:2020,t:'A Conceptual Model for the Origin of the Cutoff Parameter in Exotic Compact Objects',a:['W. A. Rojas Castillo','J. R. Arenas Salazar'],v:'Symmetry',vol:'12',num:'12',pp:'2072',type:'art',line:'bh',doi:'10.3390/sym12122072',arxiv:'2012.08322'},
+{y:2020,t:'Breve manual de gravitación con una introducción a la entropía de entanglement',a:['W. A. Rojas Castillo'],v:'Editorial Académica Española',isbn:'978-620-0-36919-2',type:'lib',line:'bh'},
+{y:2019,t:'Thermal description of the business activity in Bogotá City',a:['W. A. Rojas C.'],v:'International Journal of Economics and Management Studies',vol:'6',num:'9',pp:'115–120',type:'art',line:'econ',doi:'10.14445/23939125/IJEMS-V6I9P114'},
+{y:2019,t:'Cálculo de constantes ópticas de películas delgadas de silicio compensado a través del método de Swanepoel',a:['W. A. Rojas Castillo'],v:'arXiv',type:'pre',line:'otro',arxiv:'1908.00359'},
+{y:2018,t:'Thermodynamics of hot quantum scalar field in a (D+1) dimensional curved spacetime',a:['W. A. Rojas C.','J. R. Arenas S.'],v:'Electronic Journal of Theoretical Physics',type:'art',line:'qft',arxiv:'1607.00042'},
+{y:2018,t:'Mecánica estadística de la termodinámica de black shells',a:['W. A. Rojas Castillo'],v:'Universidad Nacional de Colombia',deg:'Tesis de Doctorado en Ciencias – Física',type:'tes',line:'bh',url:'https://repositorio.unal.edu.co/handle/unal/63982'},
+{y:2017,t:'The entropy of Black Shells',a:['W. A. Rojas C.','R. Arenas S.'],v:'Revista Mexicana de Astronomía y Astrofísica',type:'art',line:'bh'},
+{y:2017,t:"Black Shells, Dirac's Field and the species problem",a:['W. A. Rojas C.','J. R. Arenas S.'],v:'arXiv',type:'pre',line:'bh',arxiv:'1712.08724'},
+{y:2013,t:'Mecánica clásica, una puerta para la enseñanza de…',a:['W. A. Rojas','A. J. Bustamante'],v:'Latin-American Journal of Physics Education',vol:'7',num:'2',type:'art',line:'edu',check:1},
+{y:2011,t:'How is affected the thermodynamic description of physical systems when gravity is incorporated?',a:['W. A. Rojas C.','R. Arenas S.'],v:'arXiv',type:'pre',line:'qft',arxiv:'1110.4058'},
+{y:2011,t:'Termodinámica del universo temprano desde una cosmología newtoniana',a:['W. A. Rojas C.'],v:'arXiv',type:'pre',line:'qft',arxiv:'1110.4056'},
+{y:2010,t:'Cantidades termodinámicas de la radiación electromagnética…',a:['W. A. Rojas Castillo','J. R. Arenas Salazar'],v:'Revista Colombiana de Física',type:'art',line:'qft',check:1},
+{y:2010,t:'Termodinámica de un gas de fotones en la vecindad de una superficie de Schwarzschild',a:['W. A. Rojas Castillo'],v:'Universidad Nacional de Colombia',deg:'Tesis de Maestría en Ciencias – Astronomía',type:'tes',line:'qft'},
+{y:2008,t:'Noción de fotón en presencia de un campo gravitacional',a:['W. A. Rojas Castillo','J. R. Arenas Salazar'],v:'Memorias de congreso',type:'mem',line:'qft',check:1},
+{y:2007,t:'Transformaciones de cantidades termodinámicas en e…',a:['W. A. Rojas Castillo','J. R. Arenas Salazar'],v:'Revista Colombiana de Física',type:'art',line:'qft',check:1}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const venue=p=>{let s='<i>'+esc(p.v)+'</i>';if(p.deg)s=esc(p.deg)+', '+s;if(p.vol)s+=' '+esc(p.vol)+(p.num?' ('+esc(p.num)+')':'');else if(p.num)s+=', n.º '+esc(p.num);if(p.pp)s+=', '+esc(p.pp);if(p.isbn)s+='. ISBN '+esc(p.isbn);return s};
+const bib=p=>{const key='rojas'+p.y+p.t.normalize('NFD').replace(/[^A-Za-z ]/g,'').split(' ').find(w=>w.length>3).toLowerCase();const au=p.a.join(' and ');const f=[['title','{'+p.t+'}'],['author',au],['year',p.y]];let ty='article';
+if(p.type==='art'){f.push(['journal',p.v]);if(p.vol)f.push(['volume',p.vol]);if(p.num)f.push(['number',p.num]);if(p.pp)f.push(['pages',p.pp.replace('–','--')])}
+else if(p.type==='pre'){ty='misc';f.push(['eprint',p.arxiv],['archivePrefix','arXiv'])}
+else if(p.type==='lib'){ty='book';f.push(['publisher',p.v]);if(p.isbn)f.push(['isbn',p.isbn])}
+else if(p.type==='tes'){ty=/Doctorado/.test(p.deg)?'phdthesis':'mastersthesis';f.push(['school',p.v])}
+else{ty='inproceedings';f.push(['booktitle',p.v])}
+if(p.doi)f.push(['doi',p.doi]);return '@'+ty+'{'+key+',\n'+f.map(([k,v])=>'  '+k+' = {'+v+'}').join(',\n')+'\n}'};
+const stats=document.getElementById('stats');
+const cnt=t=>P.filter(p=>p.type===t).length;
+stats.innerHTML=[[P.filter(p=>p.type==='art').length,'artículos en revistas'],[cnt('pre'),'preprints en arXiv'],[cnt('lib'),'libros y notas de clase'],[cnt('tes'),'tesis de posgrado']].map(([n,l])=>'<div><b>'+n+'</b><span>'+l+'</span></div>').join('');
+document.getElementById('lines').innerHTML=Object.entries(LINES).map(([k,L])=>'<div class="line"><h3>'+L.n+'</h3><p>'+L.d+'</p><span class="k">'+P.filter(p=>p.line===k).length+' trabajos</span><button type="button" data-line="'+k+'">Ver publicaciones</button></div>').join('');
+let state={type:'all',line:null,q:''};
+const filters=document.getElementById('filters');
+const drawFilters=()=>{filters.innerHTML=[['all','Todas']].concat(Object.entries(TYPES)).map(([k,l])=>'<button type="button" data-type="'+k+'" aria-pressed="'+(state.type===k&&!state.line)+'">'+l+'</button>').join('')+(state.line?'<button type="button" data-clear="1" aria-pressed="true">'+esc(LINES[state.line].n)+' ×</button>':'')};
+const list=document.getElementById('list');
+const draw=()=>{const q=state.q.toLowerCase();const r=P.filter(p=>(state.type==='all'||p.type===state.type)&&(!state.line||p.line===state.line)&&(!q||(p.t+' '+p.v+' '+p.a.join(' ')).toLowerCase().includes(q)));
+if(!r.length){list.innerHTML='<p class="empty">Ninguna publicación coincide con la búsqueda.</p>';return}
+const ys=[...new Set(r.map(p=>p.y))];
+list.innerHTML=ys.map(y=>'<div class="yr"><h3>'+y+'</h3><ol>'+r.filter(p=>p.y===y).map(p=>{const i=P.indexOf(p);const links=[];if(p.doi)links.push('<a href="https://doi.org/'+esc(p.doi)+'">DOI</a>');if(p.arxiv)links.push('<a href="https://arxiv.org/abs/'+esc(p.arxiv)+'">arXiv:'+esc(p.arxiv)+'</a>');if(p.url)links.push('<a href="'+esc(p.url)+'">Repositorio</a>');
+return '<li class="pub"><div class="t">'+esc(p.t)+'</div><div class="a">'+p.a.map(x=>/Rojas/.test(x)?'<b>'+esc(x)+'</b>':esc(x)).join(', ')+'</div><div class="v">'+venue(p)+'</div><div class="meta"><span class="tag">'+TYPES[p.type].replace(/s$/,'').replace('Libros y nota','Libro')+'</span>'+(p.check?'<span class="tag chk">datos por completar</span>':'')+links.join('')+'<button type="button" data-bib="'+i+'" aria-expanded="false">BibTeX</button></div></li>'}).join('')+'</ol></div>').join('')};
+drawFilters();draw();
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.type){state.type=b.dataset.type;state.line=null;drawFilters();draw()}
+else if(b.dataset.clear){state.line=null;drawFilters();draw()}
+else if(b.dataset.line){state.line=b.dataset.line;state.type='all';drawFilters();draw();document.getElementById('publicaciones').scrollIntoView()}
+else if(b.dataset.bib){const li=b.closest('li');let pre=li.querySelector('pre');if(pre){pre.parentNode.remove();b.setAttribute('aria-expanded','false');return}
+const box=document.createElement('div');pre=document.createElement('pre');pre.textContent=bib(P[+b.dataset.bib]);const c=document.createElement('button');c.type='button';c.textContent='Copiar';c.style.marginTop='8px';c.dataset.copy='1';box.append(pre,c);li.append(box);b.setAttribute('aria-expanded','true')}
+else if(b.dataset.copy){const t=b.previousElementSibling.textContent;navigator.clipboard.writeText(t).then(()=>{b.textContent='Copiado'},()=>{b.textContent='Seleccione y copie'})}});
+document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value;draw()});
+
+const svg=document.getElementById('bh');const box=document.getElementById('heroFig');
+const drawBH=()=>{const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;const narrow=W<720;
+const cx=narrow?W*.5:W*.76,cy=narrow?H*.62:H*.52,r=narrow?Math.min(W*.3,H*.36):Math.min(H*.36,W*.22);
+let s=1234567;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+let dots='';const N=narrow?420:900;for(let i=0;i<N;i++){const u=rnd();const rr=r*(1.05+ -Math.log(1-u*.985)*.32);const th=rnd()*Math.PI*2;const x=cx+rr*Math.cos(th),y=cy+rr*Math.sin(th);const o=Math.max(.08,Math.min(.9,1.25-(rr/r-1)*.9));dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(rnd()*1.3+.5).toFixed(2)+'" fill="#ff6a5f" opacity="'+o.toFixed(2)+'"/>'}
+let rings='';for(let k=1;k<=7;k++)rings+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*(1+k*.11)).toFixed(1)+'" fill="none" stroke="#ff5d54" stroke-width="1" opacity="'+(0.22-k*.026).toFixed(3)+'"/>';
+const lab=narrow?'':'<g font-family="Source Sans 3,sans-serif" font-size="14" fill="#cfc5c1" style="paint-order:stroke;stroke:#0b0909;stroke-width:4px"><line x1="'+(cx+r*.74)+'" y1="'+(cy-r*.74)+'" x2="'+(cx+r*1.25)+'" y2="'+(cy-r*1.32)+'" stroke="#8a7f7c" stroke-width="1"/><text x="'+(cx+r*1.27)+'" y="'+(cy-r*1.34)+'">cascarón en r<tspan font-size="11" dy="3">s</tspan><tspan dy="-3"> + ε</tspan></text><text x="'+(cx-r*1.95)+'" y="'+(cy+r*1.2)+'" text-anchor="end">atmósfera térmica</text><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" fill="#8a7f7c">horizonte</text></g>';
+svg.setAttribute('viewBox','0 0 '+W+' '+H);
+svg.innerHTML='<defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="55%" stop-color="#ff3b30" stop-opacity=".28"/><stop offset="100%" stop-color="#ff3b30" stop-opacity="0"/></radialGradient><radialGradient id="hz" cx="42%" cy="40%" r="60%"><stop offset="0" stop-color="#171111"/><stop offset="1" stop-color="#000"/></radialGradient></defs><circle cx="'+cx+'" cy="'+cy+'" r="'+(r*2.1)+'" fill="url(#glow)"/>'+rings+'<g class="drift" style="transform-origin:'+cx+'px '+cy+'px;animation:drift 240s linear infinite">'+dots+'</g><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="url(#hz)"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r*1.035)+'" fill="none" stroke="#ff5d54" stroke-width="2.5"/>'+lab};
+const ro=new ResizeObserver(drawBH);ro.observe(box);
+}
+</script>
+</body>
+</html>
